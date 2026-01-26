@@ -57,8 +57,9 @@ export default function RegisterPage() {
       }
 
       setSuccess(true)
-    } catch {
-      setError("An unexpected error occurred. Please try again.")
+    } catch (err) {
+      console.error("Registration error:", err)
+      setError(err instanceof Error ? err.message : "An unexpected error occurred. Please try again.")
     } finally {
       setLoading(false)
     }
