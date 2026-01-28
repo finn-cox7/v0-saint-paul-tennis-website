@@ -20,7 +20,7 @@ Note: This project uses pnpm as the package manager.
 ## Architecture
 
 ### Tech Stack
-- **Framework**: Next.js 14 with App Router (React 19)
+- **Framework**: Next.js 16 with App Router (React 19)
 - **Styling**: Tailwind CSS 4 with CSS variables for theming
 - **UI Components**: shadcn/ui (new-york style) with Radix UI primitives
 - **Backend**: Supabase (auth, database)
@@ -60,6 +60,13 @@ hooks/
 - **CSS Variables**: Theme colors defined in `app/globals.css` using oklch color space; primary color is green (#5a7d5d)
 - **Path Aliases**: Use `@/components`, `@/lib`, `@/hooks` for imports
 - **Images**: Stored in `/public/`, referenced with leading slash
+
+### Route Protection
+
+Authentication is handled via `middleware.ts`:
+- `/member-portal/*` - Requires authenticated user
+- `/board-portal/*` - Requires `staff`, `board`, or `admin` role
+- Auth pages (`/auth/login`, `/auth/register`) redirect authenticated users to member portal
 
 ### Environment Variables
 
